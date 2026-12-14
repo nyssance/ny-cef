@@ -43,4 +43,5 @@ Chrome ships a new milestone every two weeks (since Chrome 153, September 2026).
 - While a milestone is Extended Stable, upstream keeps backporting important security fixes to its branch. Pick those up as incremental updates on the same branch.
 - A regular milestone stops receiving fixes as soon as the next one ships. Do not ship a release based on one, and do not leave users on one after the next Extended Stable milestone is stable.
 - A milestone change is a full rebuild on every platform; a second variant on the same milestone and an update within a milestone are incremental. Plan about six full rebuilds a year.
-- Ship a new milestone to users only after upstream CEF marks its branch stable.
+- Before upstream CEF marks the milestone's branch stable, a release may be published only as a GitHub pre-release, for testing. It still ships all four archives together.
+- Move applications that users run to a new milestone only after upstream CEF marks its branch stable. Then update to the stable revision of the branch and publish that as the next release of the same milestone, not as a pre-release.
