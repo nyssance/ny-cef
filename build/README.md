@@ -41,8 +41,8 @@ Create a complete minimal SDK using the checkout's existing distribution process
 Artifact names:
 
 ```text
-ny-cef-158.0.25-h264-aac-macos-arm64.tar.bz2
-ny-cef-158.0.25-h264-aac-windows-x64.tar.bz2
+ny-cef-160.0.1-h264-aac-macos-arm64.tar.bz2
+ny-cef-160.0.1-h264-aac-windows-x64.tar.bz2
 ```
 
-All SDK archives use `.tar.bz2`, with one top-level directory matching the archive basename. Repackage an existing SDK with `python3 build/repack.py SOURCE DESTINATION`; this verifies every SDK file after compression. Default builds have no `standard` suffix: `ny-cef-158.0.25-macos-arm64.tar.bz2` and `ny-cef-158.0.25-windows-x64.tar.bz2`. Record codec capabilities and SHA-256 checksums in the artifact manifest. Publish all four archives together as required by the [SDK release rules](../AGENTS.md). Generate the standard downloader index from the two standard manifests with `python3 build/index.py manifest-macos-arm64.json manifest-windows-x64.json > index.json`. Consumers selecting H.264/AAC use the corresponding named archive from the same release.
+All SDK archives use `.tar.bz2`, with one top-level directory matching the archive basename. Repackage an existing SDK with `python3 build/repack.py SOURCE DESTINATION`; this verifies every SDK file after compression. Default builds have no `standard` suffix: `ny-cef-160.0.1-macos-arm64.tar.bz2` and `ny-cef-160.0.1-windows-x64.tar.bz2`. Record codec capabilities and SHA-256 checksums in the artifact manifest. Publish all four archives together as required by the [SDK release rules](../AGENTS.md). Generate the standard downloader index from the two standard manifests with `python3 build/index.py manifest-macos-arm64.json manifest-windows-x64.json > index.json`. Consumers selecting H.264/AAC use the corresponding named archive from the same release.

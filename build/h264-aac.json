@@ -17,6 +17,6 @@
   },
   "validation": {
     "macos-arm64": "Release SDK built; HTML video H.264 playback, seeking, pause/resume and AAC decode verified inside a SurfaceEmbed guest of an application. Hardware and software H.264 decoding reported as supported; the selected decoder name was not recorded.",
-    "windows-x64": "not built or verified"
+    "windows-x64": "Release SDK built and packaged on Windows x64; archive checksum, layout and version header checked. Playback not verified."
   }
 }
