@@ -35,6 +35,16 @@ The build machine is shared with the user's other work. A build must never take 
 - Do not raise the job count to finish sooner. Raise it only when the user asks.
 - If a build is stopped for low memory, do not restart it on your own. Report where it stopped and restart with fewer jobs when the user says so.
 
+# The macOS SDK is pinned to a copy
+
+Every Chromium compile step depends on the macOS SDK: its path is a compiler argument and its headers are inputs. When Xcode updates itself, the SDK directory is renamed and its headers change, so the next build recompiles everything, even for a one-file change. That is what a full rebuild looks like on an incremental build; nothing was cleaned.
+
+- The build uses a copy of the SDK inside the output directory, not the one inside Xcode: `out/Official_GN_arm64/sdk/local/MacOSX<version>.sdk`, linked from `out/Official_GN_arm64/xcode_links/MacOSX<version>.sdk`, and named in `args.gn` as `mac_sdk_path="//out/Official_GN_arm64/xcode_links/MacOSX<version>.sdk"`. The link under `xcode_links` is the place V8's generator step also copies into its temporary build directory; another location fails there.
+- The copy is also needed because the SDK inside an App Store Xcode belongs to root: Siso fails with "failed to update mtime ... operation not permitted" on the SDK files it tracks.
+- An Xcode update does not touch the copy, so it no longer causes a rebuild. Do not refresh the copy as a side effect of other work.
+- Move to a new SDK on purpose, together with a milestone change, which is a full rebuild anyway: copy `Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk` to the new versioned name, update the link and `mac_sdk_path`, and run `gn gen`.
+- Before saying how long a build will take, check what changed besides the sources: the Xcode version (`xcodebuild -version`), the SDK the output directory points at, and `args.gn`. Read the step count Siso prints at the start; a small source change with tens of thousands of steps means an input of everything changed.
+
 # Which Chromium versions to follow
 
 Chrome ships a new milestone every two weeks (since Chrome 153, September 2026). Do not follow every milestone. Follow the Extended Stable milestones only.
