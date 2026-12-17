@@ -1,10 +1,10 @@
 {
-  "version": "160.0.1",
+  "version": "160.0.2",
   "variant": "h264-aac",
   "chromium_version": "160.0.8195.19",
   "chromium_commit": "5a8465c2f0d8a642643ed08b19b7070c354b5cad",
-  "cef_commit": "5f204dcb1cc1db4607392e59755fdd2d68b33641",
-  "cef_tree": "ac6ba6158cfdbf6eae0271be81e6311756a63308",
+  "cef_commit": "23c6147679149982e36b48ba17a5b2d3456dda38",
+  "cef_tree": "5a108d40064908fd1e8863dbe9a2f395706f5747",
   "reference_chromium_patch_sha256": "74653c53992f663f0d08777671262f793b8d1d69b8ade8d0690ffd62e1480e6f",
   "depot_tools_commit": "2e69d2953ddf4a4c671c701773991ff68475db00",
   "platforms": [
@@ -16,7 +16,7 @@
     "aac": true
   },
   "validation": {
-    "macos-arm64": "Release SDK built; HTML video H.264 playback, seeking, pause/resume and AAC decode verified inside a SurfaceEmbed guest of an application. Hardware and software H.264 decoding reported as supported; the selected decoder name was not recorded.",
-    "windows-x64": "Release SDK built and packaged on Windows x64; archive checksum, layout and version header checked. Playback not verified."
+    "macos-arm64": "Release SDK built and packaged. Playback was verified on 160.0.1, which has the same Chromium sources and codec arguments; it was not repeated for this release.",
+    "windows-x64": "Release SDK built and packaged on Windows x64 from CEF commit 5372a4840c30a15d53e75274744c7bdaf7f70ca7, the parent of cef_commit, which differs only in the release number file; archive checksum, layout and version header checked. Playback not verified."
   }
 }
